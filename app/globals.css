@@ -7,23 +7,37 @@
  * restyle the app, KEEP every token name (change the values freely) and keep
  * the @theme inline mapping so Tailwind utilities like bg-primary keep working.
  */
+
 :root {
-  --background: #fdfcfa;
-  --foreground: #1c1917;
+  /* System-safe font stacks (no remote imports) */
+  --font-geist-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Named brand palette — single source of truth */
+  --cream: #faf4ec;
+  --ink: #2a1d14;
+  --terracotta: #c0492a;
+  --amber: #e89b3c;
+  --olive: #6b7a3a;
+  --smoke: #8a7a6e;
+
+  /* Required design tokens mapped to the palette */
+  --background: var(--cream);
+  --foreground: var(--ink);
   --card: #ffffff;
-  --card-foreground: #1c1917;
-  --muted: #f5f3f0;
-  --muted-foreground: #78716c;
-  --border: #e7e2dc;
-  --input: #e7e2dc;
-  --primary: #1c1917;
-  --primary-foreground: #fdfcfa;
-  --secondary: #f5f3f0;
-  --secondary-foreground: #1c1917;
-  --accent: #ea683c;
-  --accent-foreground: #ffffff;
-  --destructive: #dc2626;
-  --ring: #ea683c;
+  --card-foreground: var(--ink);
+  --muted: #f1e9df;
+  --muted-foreground: var(--smoke);
+  --border: #e6dccb;
+  --input: #e6dccb;
+  --primary: var(--terracotta);
+  --primary-foreground: var(--cream);
+  --secondary: #f1e9df;
+  --secondary-foreground: var(--ink);
+  --accent: var(--amber);
+  --accent-foreground: var(--ink);
+  --destructive: #b3261e;
+  --ring: var(--terracotta);
   --radius: 0.75rem;
 }
 
@@ -47,11 +61,54 @@
   --radius-app: var(--radius);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Named brand colors available as utilities */
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-terracotta: var(--terracotta);
+  --color-amber: var(--amber);
+  --color-olive: var(--olive);
+  --color-smoke: var(--smoke);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--terracotta);
+    color: var(--cream);
+  }
+
+  ::-moz-selection {
+    background: var(--terracotta);
+    color: var(--cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
